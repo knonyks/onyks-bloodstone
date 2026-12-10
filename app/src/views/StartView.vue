@@ -6,7 +6,7 @@
     import router from '../router/index.js';
     import { useProfileStore } from '../stores/profile.js';
     import { reactive, onMounted } from 'vue';
-    import { useAuthStore } from '@bloodstone/stores/auth';
+    import { useAuthStore } from '@onyks/shared-ui/stores/auth.js';
     import { set_new_api } from '../utils/api.js';
     import { OnyksToastContainer } from 'onyks-web-ui';
     import AboutProgramDialog from '../components/AboutProgramDialog.vue';

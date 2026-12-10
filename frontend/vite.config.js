@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { sharedUi } from '@onyks/shared-ui/vite'
 
 export default defineConfig({
   plugins: [
@@ -13,12 +14,12 @@ export default defineConfig({
       }
     }),
     vueDevTools(),
+    sharedUi(),
   ],
   resolve: {
-alias: {
-  '@': fileURLToPath(new URL('./src', import.meta.url)),
-  '@bloodstone': fileURLToPath(new URL('./src', import.meta.url)),
-},
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
   },
   server: {
     proxy: {
@@ -26,7 +27,7 @@ alias: {
         target: 'http://localhost:8113',
         changeOrigin: true
       },
-        '/files': {
+      '/files': {
         target: 'http://localhost:8113',
         changeOrigin: true
       }

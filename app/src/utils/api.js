@@ -1,5 +1,5 @@
-import { useAuthStore } from '@bloodstone/stores/auth';
-import { set_api } from '@bloodstone/utils/api';
+import { useAuthStore } from '@onyks/shared-ui/stores/auth.js';
+import { set_api } from '@onyks/shared-ui/utils/api.js';
 import axios from 'axios';
 import { fetch as tauriFetch } from '@tauri-apps/plugin-http'
 import router from '../router';

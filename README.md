@@ -107,6 +107,26 @@ When finished, exit PostgreSQL by typing:
 
 The application should now be ready to use.
 
+### Repository structure
+
+The JavaScript projects form one npm workspace (root `package.json`).
+
+| Folder | Description |
+| --- | --- |
+| `backend/` | FastAPI backend |
+| `frontend/` | Web app: entry point, `App.vue`, router, Docker image |
+| `shared-ui/` | `@onyks/shared-ui`: Vue code shared by `frontend` and `app` (views, components, stores, API client, translations) |
+| `app/` | ONYKS Chalcedon, the desktop client (Tauri) |
+| `svn/`, `odbc/`, `proxy/` | SVN server, ODBC bridge for Altium, nginx reverse proxy |
+
+Local development (from the repository root):
+
+```bash
+npm install            # installs frontend, app and shared-ui at once
+npm run dev:frontend   # web frontend (Vite)
+npm run dev:app        # desktop app (Tauri)
+```
+
 ### Third-Party Software
 
 This project uses third-party software, including Docker, PostgreSQL, Apache Subversion (SVN), and other tools that will be added in the future.

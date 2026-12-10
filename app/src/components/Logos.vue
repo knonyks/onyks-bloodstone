@@ -5,7 +5,7 @@
 <template>
     <onyks-container type="group" gap="m" class="logos" justify="center" align="center">
         <img class="logo-img" src="../assets/logo.png">
-        <img class="logo-img" src="../../node_modules/onyks-web-ui/dist/logo.png">
+        <img class="logo-img" src="@onyks-web-ui/logo.png">
         <span class="logo-text">Chalcedon</span>
     </onyks-container>
 </template>

@@ -5,7 +5,7 @@
     import { useProfileStore } from '../../stores/profile.js';
     import { openPath } from '@tauri-apps/plugin-opener';
     import { reactive } from 'vue';
-    import { services } from '@bloodstone/utils/api';
+    import { services } from '@onyks/shared-ui/utils/api.js';
     import { invoke } from '@tauri-apps/api/core';
 import { sleep } from '../../utils/tools.js';
     

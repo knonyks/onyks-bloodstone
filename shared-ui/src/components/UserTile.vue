@@ -1,7 +1,9 @@
 <script setup>
     import { ref } from 'vue';
     import { useAuthStore } from '../stores/auth';
-    import router from '../router';
+    import { useRouter } from 'vue-router';
+
+    const router = useRouter();
 
     const authStore = useAuthStore();
     const is_open = ref(false);

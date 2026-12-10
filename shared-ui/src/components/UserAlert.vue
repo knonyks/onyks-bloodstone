@@ -1,6 +1,8 @@
 <script setup>
     import { useAuthStore } from '../stores/auth';
-    import router from '../router';
+    import { useRouter } from 'vue-router';
+
+    const router = useRouter();
     const authStore = useAuthStore();
 
     const props = defineProps({

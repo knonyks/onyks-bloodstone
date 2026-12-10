@@ -4,8 +4,8 @@
     import SettingsForm from '../../components/SettingsForm.vue'
     import { useProfileStore } from '../../stores/profile.js';
     import { OnyksToastContainer } from 'onyks-web-ui';
-    import { useLoaderStore } from '@bloodstone/stores/loader';
-    import ManagerPage from '@bloodstone/components/ManagerPage.vue'
+    import { useLoaderStore } from '@onyks/shared-ui/stores/loader.js';
+    import ManagerPage from '@onyks/shared-ui/components/ManagerPage.vue'
 
     const loaderStore = useLoaderStore()
     

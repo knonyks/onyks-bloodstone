@@ -1,12 +1,27 @@
 ![ONYKS Chalcedon](/other/banner.png)
 
-Template created! To get started run:
-  cd onyks-chalcedon
-  pnpm install
-  pnpm tauri android init
+Desktop (Tauri) client for ONYKS Bloodstone. It is part of the repository's npm workspace
+and uses views, components and stores from `@onyks/shared-ui` (`../shared-ui`).
 
-For Desktop development, run:
-  pnpm tauri dev
+## Setup
 
-For Android development, run:
-  pnpm tauri android dev
+Install dependencies once, from the repository root:
+
+```bash
+npm install
+```
+
+For desktop development, run from `app/`:
+
+```bash
+npm run tauri dev
+```
+
+or from the repository root: `npm run dev:app`.
+
+For Android development:
+
+```bash
+npm run tauri android init
+npm run tauri android dev
+```

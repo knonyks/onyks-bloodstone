@@ -1,3 +1,0 @@
-allowBuilds:
-  esbuild: false
-  onyks-web-ui@https://codeload.github.com/knonyks/onyks-web-ui/tar.gz/dce085b9cb1b231945d664d36cdf392106a5a526: true

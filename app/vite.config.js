@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { fileURLToPath, URL } from "node:url";
 import vueDevTools from 'vite-plugin-vue-devtools'
+import { sharedUi } from '@onyks/shared-ui/vite'
 
 
 const host = process.env.TAURI_DEV_HOST;
@@ -13,18 +14,15 @@ export default defineConfig(async () => ({
         isCustomElement: (tag) => tag.startsWith('onyks-')
       }
     }
-  })],
+  }), sharedUi()],
   base: '',
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@bloodstone': fileURLToPath(new URL('../onyks-bloodstone/frontend/src', import.meta.url)),
     },
-    dedupe: ['vue', 'vue-router', 'pinia', 'onyks-web-ui'],
   },
   clearScreen: false,
   server: {
-    fs: { allow: ['..'] },
     port: 1420,
     strictPort: true,
     host: host || false,

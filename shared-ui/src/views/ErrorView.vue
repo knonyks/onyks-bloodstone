@@ -33,7 +33,9 @@
 <script setup>
   import Logos from '../components/Logos.vue';
   import { useLoaderStore } from '../stores/loader';
-  import router from '../router';
+  import { useRouter } from 'vue-router';
+
+  const router = useRouter();
 
   const loaderStore = useLoaderStore();
   loaderStore.hide()

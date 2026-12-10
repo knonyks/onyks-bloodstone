@@ -5,7 +5,7 @@
     import ImportExportDialog from './ImportExportDialog.vue';
     import { export_profile_to_base64 } from '../utils/profile.js';
     import { schemas } from '../schemas/profile.js';
-    import { i18n } from '@bloodstone/utils/localization.js';
+    import { i18n } from '@onyks/shared-ui/utils/localization.js';
 
     const model = defineModel({default: schemas.profile()})
 

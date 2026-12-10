@@ -1,5 +1,5 @@
 <script setup>
-    import { useLoaderStore } from './stores/loader';
+    import { useLoaderStore } from '@onyks/shared-ui/stores/loader.js';
 
     const loaderStore = useLoaderStore()
 </script>

@@ -1,0 +1,35 @@
+{
+  "name": "@onyks/shared-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./vite": "./vite.js",
+    "./*": "./src/*"
+  },
+  "dependencies": {
+    "@vueuse/core": "^14.3.0",
+    "axios": "^1.13.6",
+    "country-flag-icons": "^1.6.20",
+    "lit": "^3.3.1",
+    "luxon": "^3.7.2",
+    "mitt": "^3.0.1",
+    "pdf-lib": "^1.17.1",
+    "qr-scanner": "^1.4.2",
+    "qrcode": "^1.5.4"
+  },
+  "peerDependencies": {
+    "onyks-web-ui": "*",
+    "pinia": "^4.0.3",
+    "vue": "^3.5.13",
+    "vue-i18n": "^11.4.16",
+    "vue-router": "^5.0.6"
+  },
+  "peerDependenciesMeta": {
+    "onyks-web-ui": {
+      "optional": true
+    }
+  }
+}

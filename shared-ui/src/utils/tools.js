@@ -1,6 +1,6 @@
 import { i18n } from './localization';
 import { html } from 'lit';
-import router from '../router';
+import { router } from '../router';
 import { api } from './api';
 
 // import AvailabilityPlusMinus from '../components/AvailabilityPlusMinus.vue';

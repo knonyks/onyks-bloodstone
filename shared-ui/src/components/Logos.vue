@@ -1,7 +1,7 @@
 <template>
     <onyks-container type="group" :class="$style.container" gap="m" align="center" justify="center" padding="m">
         <img src="../assets/logo.png">
-        <img src="../../node_modules/onyks-web-ui/dist/logo.png">
+        <img src="@onyks-web-ui/logo.png">
     </onyks-container>
 </template>
 

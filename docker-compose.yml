@@ -12,7 +12,9 @@ services:
       - backend
 
   frontend:
-    build: ./frontend
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
     image: bloodstone-frontend:v2
     restart: unless-stopped
     depends_on:
