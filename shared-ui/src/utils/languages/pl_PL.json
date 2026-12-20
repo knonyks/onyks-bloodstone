@@ -1,0 +1,260 @@
+{
+    "common":
+    {
+        "actions":
+        {
+            "save": "Zapisz",
+            "cancel": "Anuluj",
+            "delete": "Usuń",
+            "confirm": "Potwierdź",
+            "close": "Zamknij",
+            "add": "Dodaj",
+            "edit": "Edytuj",
+            "duplicate": "Duplikuj",
+            "remove": "Usuń",
+            "details": "Szczegóły",
+            "labels": "Etykiety",
+            "scan": "Skanuj",
+            "refresh": "Odśwież"
+        },
+        "states":
+        {
+            "loading": "Ładowanie…",
+            "empty": "Brak danych do wyświetlenia.",
+            "error": "Wystąpił nieoczekiwany błąd.",
+            "softwareInDevelopment": "Oprogramowanie jest w fazie rozwoju i może działać niestabilnie."
+        },
+        "dialogs":
+        {
+            "theme":
+            {
+                "title": "Motyw"
+            },
+            "language":
+            {
+                "title": "Język"
+            },
+            "about":
+            {
+                "title": "O systemie",
+                "text": [
+                    "Scentralizowany system bazodanowy dla bibliotek elementów PCB w środowisku Altium Designer, zintegrowany z repozytorium SVN przechowującym pliki `SchLib` i `PcbLib`. System udostępnia interfejs webowy do zarządzania danymi elementów (symbolami, wzorami montażowymi, stanami magazynowymi) oraz zapewnia kontrolę dostępu dla użytkowników organizacji.",
+                    "Pełni funkcję warstwy pośredniczącej między środowiskiem Altium Designer a bazą danych PostgreSQL, zarządzaną za pośrednictwem aplikacji webowej."
+                ]
+            },
+            "accountExpired":
+            {
+                "title": "Konto wygasło",
+                "text": "Termin ważności konta upłynął. W celu jego przedłużenia skontaktuj się z administratorem systemu."
+            },
+            "userDetails":
+            {
+                "title": "Konto użytkownika",
+                "youLoggedAs": "Zalogowano jako",
+                "yourRank": "Rola",
+                "ranks":
+                {
+                    "admin": "Administrator",
+                    "editor": "Edytor"
+                },
+                "accountIsValidUntil": "Konto ważne do ",
+                "submit": "Wyloguj się"
+            }
+        },
+        "user": "Użytkownik",
+        "logged_in_as": "Zalogowano jako:",
+        "account_expires": "Konto ważne do:",
+        "logout": "Wyloguj się",
+        "login": "Nazwa użytkownika",
+        "log_in": "Zaloguj się",
+        "password": "Hasło",
+        "forgot_password": "Nie pamiętasz hasła?",
+        "account_expired": "Konto wygasło",
+        "account_expired_message": "Termin ważności konta upłynął. W celu jego przedłużenia skontaktuj się z administratorem systemu.",
+        "unexpected_error": "Wystąpił nieoczekiwany błąd.",
+        "login_success": "Zalogowano pomyślnie.",
+        "logout_success": "Wylogowano pomyślnie.",
+        "expand_page": "Rozwiń widok",
+        "search_placeholder": "Szukaj…",
+        "selected": "Zaznaczono",
+        "total": "Łącznie",
+        "back": "Wstecz",
+        "enter_name_below": "Wprowadź nazwę:",
+        "reset": "Wyczyść",
+        "import": "Importuj",
+        "no_data": "Brak danych",
+        "no_tables": "Brak tabel do wyświetlenia.",
+        "no_manufacturers": "Brak producentów do wyświetlenia.",
+        "id": "Identyfikator",
+        "user_list": "Lista użytkowników",
+        "backup": "Kopia zapasowa",
+        "enter_new_name_below": "Wprowadź nową nazwę:",
+        "you_editing": "Edytowany obiekt: „{0}”.",
+        "trying_to_remove_1": "Czy na pewno usunąć zaznaczony obiekt?",
+        "trying_to_remove_2": "Czy na pewno usunąć zaznaczone obiekty ({count})?",
+        "confirm": "Potwierdź",
+        "removed_x_of_y": "Usunięto {0} z {1} obiektów.",
+        "removing_result": "Wynik operacji usuwania",
+        "some_items_could_not_be_deleted": "Nie udało się usunąć następujących obiektów:",
+        "uuid": "Identyfikator",
+        "create": "Utwórz",
+        "select": "Wybierz",
+        "datasheets": "Karty katalogowe",
+        "no_tags_defined": "Brak zdefiniowanych znaczników.",
+        "tags": "Znaczniki",
+        "open": "Otwórz",
+        "supplier_deleted": "Dostawca został usunięty.",
+        "manufacturer_deleted": "Producent został usunięty.",
+        "table_deleted": "Tabela została usunięta."
+    },
+    "resources":
+    {
+        "dashboard":
+        {
+            "overview": "Przegląd",
+            "last_added_element": "Ostatnio dodany element",
+            "elements": "Elementy",
+            "tables": "Tabele",
+            "manufacturers": "Producenci",
+            "suppliers": "Dostawcy",
+            "repository": "Repozytorium",
+            "symbols_files": "Pliki symboli",
+            "footprints_files": "Pliki wzorów montażowych",
+            "symbols": "Symbole",
+            "footprints": "Wzory montażowe"
+        }
+    },
+    "theme":
+    {
+        "dark": "Ciemny",
+        "light": "Jasny",
+        "blue": "Niebieski",
+        "green": "Zielony",
+        "pink": "Różowy"
+    },
+    "nav":
+    {
+        "dashboard": "Panel główny",
+        "management": "Zarządzanie",
+        "admin": "Administracja",
+        "settings": "Ustawienia",
+        "repository": "Repozytorium"
+    },
+    "login":
+    {
+        "title": "Logowanie",
+        "loginLabel": "Nazwa użytkownika",
+        "passwordLabel": "Hasło",
+        "submit": "Zaloguj się"
+    },
+    "elements":
+    {
+        "part_name": "Nazwa",
+        "manufacturer": "Producent",
+        "created_at": "Data utworzenia",
+        "table": "Tabela",
+        "value": "Wartość",
+        "description": "Opis",
+        "availability": "Dostępność",
+        "create": "Utwórz element",
+        "edit": "Edytuj element",
+        "duplicate": "Duplikuj element",
+        "remove": "Usuń element",
+        "details": "Szczegóły elementu",
+        "creating": "Tworzenie elementu…",
+        "duplicating": "Duplikowanie elementu…",
+        "editing": "Zapisywanie zmian…",
+        "created_successfully": "Element został utworzony.",
+        "duplicated_successfully": "Element został zduplikowany.",
+        "edited_successfully": "Zmiany zostały zapisane.",
+        "basic_information": "Informacje podstawowe",
+        "selected": "Wybrano",
+        "none": "Brak",
+        "symbols_and_footprints": "Symbole i wzory montażowe",
+        "symbol": "Symbol",
+        "footprint_no_1": "Wzór montażowy nr 1",
+        "footprint_no_2": "Wzór montażowy nr 2",
+        "footprint_no_3": "Wzór montażowy nr 3",
+        "select_symbol": "Wybierz symbol",
+        "select_footprint_no": "Wybierz wzór montażowy nr {0}",
+        "please_select_symbol": "Wybierz symbol.",
+        "please_select_footprint": "Wybierz wzór montażowy.",
+        "other_details": "Informacje dodatkowe",
+        "suppliers_codes": "Kody dostawców",
+        "no_suppliers_codes_defined": "Brak zdefiniowanych kodów dostawców.",
+        "add_datasheets": "Dodaj karty katalogowe",
+        "already_uploaded": "Przesłano",
+        "not_uploaded_yet": "Oczekuje na przesłanie",
+        "removed_successfully": "Element został usunięty.",
+        "no_datasheets_defined": "Brak kart katalogowych."
+    },
+    "suppliers":
+    {
+        "name": "Nazwa",
+        "add": "Dodaj dostawcę",
+        "edit": "Edytuj dostawcę",
+        "delete": "Usuń dostawcę",
+        "added": "Dostawca został dodany.",
+        "edited": "Dane dostawcy zostały zaktualizowane.",
+        "supplier_name": "Nazwa dostawcy",
+        "suppliers_code": "Kod dostawcy",
+        "suppliers_codes": "Kody dostawców"
+    },
+    "manufacturers":
+    {
+        "no_data": "Brak producentów do wyświetlenia.",
+        "name": "Nazwa",
+        "add": "Dodaj producenta",
+        "edit": "Edytuj producenta",
+        "delete": "Usuń producenta",
+        "added": "Producent został dodany.",
+        "edited": "Dane producenta zostały zaktualizowane."
+    },
+    "tables":
+    {
+        "no_data": "Brak tabel do wyświetlenia.",
+        "name": "Nazwa",
+        "add": "Dodaj tabelę",
+        "edit": "Edytuj tabelę",
+        "delete": "Usuń tabelę",
+        "added": "Tabela została dodana.",
+        "edited": "Tabela została zaktualizowana."
+    },
+    "users":
+    {
+        "username": "Nazwa użytkownika",
+        "name": "Imię",
+        "surname": "Nazwisko",
+        "email": "Adres e-mail",
+        "expiration_time": "Data wygaśnięcia konta",
+        "basic_information": "Informacje podstawowe",
+        "rank": "Rola",
+        "editor": "Edytor",
+        "admin": "Administrator",
+        "how_much_time":
+        {
+            "years": "0 lat | {n} rok | {n} lata | {n} lat",
+            "days": "0 dni | {n} dzień | {n} dni | {n} dni",
+            "hours": "0 godzin | {n} godzina | {n} godziny | {n} godzin",
+            "minutes": "0 minut | {n} minuta | {n} minuty | {n} minut"
+        },
+        "no_access": "Brak uprawnień do wyświetlenia tej zawartości."
+    },
+    "errors":
+    {
+        "USERNAME_PASSWORD_NOT_EMPTY": "Podaj nazwę użytkownika i hasło.",
+        "UNEXPECTED_ERROR": "Wystąpił nieoczekiwany błąd.",
+        "INVALID_CREDENTIALS": "Nieprawidłowa nazwa użytkownika lub hasło.",
+        "INVALID_DATA_OR_SUPPLIER_ALREADY_EXISTS": "Nieprawidłowe dane lub dostawca o tej nazwie już istnieje.",
+        "EMPTY_SUPPLIER_NAME": "Nazwa dostawcy jest wymagana.",
+        "ITEM_DELETE_SUCCESS": "Obiekt został usunięty.",
+        "SUPPLIER_NOT_FOUND": "Nie znaleziono dostawcy.",
+        "INVALID_DATA_OR_MANUFACTURER_ALREADY_EXISTS": "Nieprawidłowe dane lub producent o tej nazwie już istnieje.",
+        "EMPTY_MANUFACTURER_NAME": "Nazwa producenta jest wymagana.",
+        "INVALID_DATA_OR_TABLE_ALREADY_EXISTS": "Nieprawidłowe dane lub tabela o tej nazwie już istnieje.",
+        "TABLE_EMPTY_NAME": "Nazwa tabeli jest wymagana.",
+        "TABLE_NOT_EMPTY": "Nie można usunąć tabeli, ponieważ zawiera elementy.",
+        "INVALID_DATA_OR_ELEMENT_ALREADY_EXISTS": "Nieprawidłowe dane lub element o tej nazwie już istnieje.",
+        "INVALID_ELEMENT": "Dane elementu są nieprawidłowe."
+    }
+}

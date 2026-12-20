@@ -31,7 +31,7 @@
 </style>
 
 <script setup>
-  import Logos from '../components/Logos.vue';
+  import Logos from '../components/other/Logos.vue';
   import { useLoaderStore } from '../stores/loader';
   import { useRouter } from 'vue-router';
 

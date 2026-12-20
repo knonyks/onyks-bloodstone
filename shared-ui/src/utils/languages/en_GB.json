@@ -1,0 +1,46 @@
+{
+  "common": {
+    "actions": {
+      "save": "Zapisz",
+      "cancel": "Anuluj",
+      "delete": "Usuń",
+      "confirm": "Potwierdź",
+      "close": "Zamknij"
+    },
+    "states": {
+      "loading": "Ładowanie...",
+      "empty": "Brak danych do wyświetlenia",
+      "error": "Wystąpił nieoczekiwany błąd"
+    }
+  },
+  "nav": {
+    "dashboard": "Panel główny",
+    "users": "Użytkownicy",
+    "settings": "Ustawienia"
+  },
+  "auth": {
+    "login": {
+      "title": "Zaloguj się",
+      "submit": "Wejdź",
+      "forgotPassword": "Nie pamiętasz hasła?"
+    },
+    "errors": {
+      "invalidCredentials": "Nieprawidłowy e-mail lub hasło"
+    }
+  },
+  "validation": {
+    "required": "To pole jest wymagane",
+    "minLength": "Minimum {min} znaków",
+    "invalidEmail": "Podaj poprawny adres e-mail"
+  },
+  "users": {
+    "list": {
+      "title": "Lista użytkowników",
+      "addButton": "Dodaj użytkownika"
+    },
+    "deleteDialog": {
+      "title": "Usunąć użytkownika?",
+      "description": "Czy na pewno chcesz usunąć konto {name}? Tej operacji nie można cofnąć."
+    }
+  }
+}

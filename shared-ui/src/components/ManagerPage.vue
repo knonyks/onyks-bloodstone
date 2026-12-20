@@ -1,5 +1,5 @@
 <script setup>
-    import WarningAlert from './WarningAlert.vue';
+    import WarningAlert from './other/WarningAlert.vue';
     const props = defineProps({ title: String, expand: { type: Boolean, default: false } })
 </script>
 
@@ -29,6 +29,7 @@
         margin-right: auto;
         box-sizing: border-box;
         min-height: 100vh;
+        text-align: left;
     }
 
     .expand
