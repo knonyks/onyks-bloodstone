@@ -2,27 +2,19 @@
     import get_random_emoji from '../utils/emoji';
     import { open } from '@tauri-apps/plugin-dialog';
     import { reactive, ref } from 'vue';
-    import ImportExportDialog from './ImportExportDialog.vue';
     import { export_profile_to_base64 } from '../utils/profile.js';
     import { schemas } from '../schemas/profile.js';
-    import { i18n } from '@onyks/shared-ui/utils/localization.js';
+    import { useI18n } from 'vue-i18n';
 
     const model = defineModel({default: schemas.profile()})
 
-
-    const import_export_dialog = reactive(
-    {
-        export: false,
-        import: false,
-        export_current_text: '',
-        handle_export: () =>
-        {
-            import_export_dialog.export_current_text = export_profile_to_base64(model.value)
-            import_export_dialog.export = true
-        }
+    const dialogs = reactive({
+        import: null,
+        export: null,
+        testConnection: null
     })
 
-    const handle_change_path = async () =>
+    const handleChangePath = async () =>
     {
         const file = await open(
         {
@@ -34,30 +26,31 @@
 </script>
 
 <template>
-    <onyks-container gap="m" type="stack" align="start">
+    <onyks-container gap="m" type="stack">
         <onyks-container type="group" gap="m">
-            <onyks-button background="lime" @click="import_export_dialog.import = true">Import</onyks-button>
-            <onyks-button background="indigo" @click="import_export_dialog.handle_export">Export</onyks-button>
-            <!-- <onyks-button background="teal">Test Connection</onyks-button> -->
+            <onyks-button background="lime" @click="">Import</onyks-button>
+            <onyks-button background="indigo" @click="">Export</onyks-button>
+            <onyks-button background="teal">Test Connection</onyks-button>
         </onyks-container>
         <onyks-header size="l">Basics</onyks-header>
         <onyks-container type="grid" cols="2" class="settings" gap="m">
             <onyks-container justify="center"><onyks-text>Avatar</onyks-text></onyks-container>
             <onyks-container type="group" gap="m" align="center">
-                <onyks-avatar style="width: auto; height: auto;" size="m" :src="model.avatar"></onyks-avatar>
-                <onyks-button @click="model.avatar = get_random_emoji()">{{ i18n.global.t('common.select') }}</onyks-button>
+                <onyks-avatar size="m" :src="model.avatar"></onyks-avatar>
+                <onyks-button @click="model.avatar = get_random_emoji()">Random</onyks-button>
             </onyks-container>
+
             <onyks-container justify="center"><onyks-text>Name</onyks-text></onyks-container>
-            
             <onyks-textfield v-model="model.name" class="textfield"></onyks-textfield>
         </onyks-container>
+
         <onyks-alert type="warning">It's recommended to use an empty folder. The program may delete files that you don't want to remove.</onyks-alert>
         <onyks-container type="grid" cols="2" class="settings" gap="m">
             <onyks-container justify="center"><onyks-text>Destination Path</onyks-text></onyks-container>
             <onyks-textfield v-model="model.path" disabled class="textfield"></onyks-textfield>
         </onyks-container>
         <onyks-container align="end">
-            <onyks-button background="blue" @click="handle_change_path">Select</onyks-button>
+            <onyks-button background="blue" @click="handleChangePath">Select</onyks-button>
         </onyks-container>
 
         <onyks-header size="l">Access Data</onyks-header>
@@ -101,8 +94,6 @@
             <!-- <onyks-textfield v-model="model.database.interval" type="number" class="textfield"></onyks-textfield> -->
         </onyks-container>
 
-        <ImportExportDialog v-model:open="import_export_dialog.export" v-model="model"></ImportExportDialog>
-        <ImportExportDialog type="import" v-model:open="import_export_dialog.import" v-model="model"></ImportExportDialog>
     </onyks-container>
 </template>
 
@@ -114,6 +105,7 @@
         justify-items: start;
         align-items: center;
         align-content: center;
+        width: 100%;
     }
 
     .textfield

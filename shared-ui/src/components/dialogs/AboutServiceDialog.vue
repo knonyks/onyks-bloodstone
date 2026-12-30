@@ -29,7 +29,7 @@
             <onyks-text class="text">{{ t('common.dialogs.about.text.0') }}</onyks-text>
             <onyks-text class="text">{{ t('common.dialogs.about.text.1') }}</onyks-text>
             <hr style="width: 100%;" />
-            <onyks-text><a class="link" href="https://github.com/knonyks/onyks-bloodstone">https://github.com/knonyks/onyks-bloodstone</a></onyks-text>
+            <onyks-text><a class="link" href="https://github.com/knonyks/onyks-bloodstone" target="_blank">https://github.com/knonyks/onyks-bloodstone</a></onyks-text>
         </onyks-container>
     </onyks-dialog>
 </template>

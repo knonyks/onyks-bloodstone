@@ -1,5 +1,5 @@
 {
-  "name": "@onyks/shared-ui",
+  "name": "onyks-shared-ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",

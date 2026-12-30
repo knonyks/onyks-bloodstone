@@ -11,7 +11,7 @@
 <style scoped>
     .container
     {
-        height: 6rem;
+        height: 5rem;
         width: fit-content;
     }
 

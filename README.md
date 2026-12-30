@@ -26,20 +26,20 @@ git clone --branch dev --single-branch https://github.com/knonyks/onyks-bloodsto
 ```
 
 #### 2. Create the configuration file
-Go to the project directory and create a `.env` file:
+Go to the project directory and create a `.env` file from the provided template:
 
 ```bash
 # go to the repository folder
 cd onyks-bloodstone
 
 # Linux
-touch .env
+cp example.env .env
 
 # Windows
-notepad .env
+copy example.env .env
 ```
 
-Add your configuration values. For example:
+Then edit the values in `.env`. All available options:
 ```dotenv
 # login to the database
 POSTGRES_USER=appuser
@@ -71,6 +71,37 @@ SVN_PORT=8111
 
 # Destination path for datasheet PDFs
 DATASHEET_UPLOAD_PATH=./path/to/datasheets
+
+# REQUIRED: key used to sign login tokens - a random string of at least 32 characters.
+# The backend will not start without it. Generate one with:
+#   python -c "import secrets; print(secrets.token_urlsafe(48))"
+SECRET_KEY=change-me-to-a-random-string-of-at-least-32-chars
+
+# OPTIONAL - the values below are the defaults
+# Lifetime of the access token (minutes)
+ACCESS_TOKEN_MINUTES=15
+
+# Lifetime of the refresh token (days)
+REFRESH_TOKEN_DAYS=7
+
+# Send the refresh cookie only over HTTPS. Set to false for local development over plain HTTP
+COOKIE_SECURE=true
+
+# Failed login attempts allowed per user / per IP address before a temporary lock
+LOGIN_MAX_FAILS_PER_USER=5
+LOGIN_MAX_FAILS_PER_IP=20
+
+# Duration of the lock (seconds)
+LOGIN_LOCK_SECONDS=900
+
+# Host port for the ODBC bridge used by Altium
+ODBC_PORT=8114
+
+# Database name exposed to Altium over ODBC
+ODBC_DATABASE=altium
+
+# How often the ODBC bridge refreshes its data (seconds)
+ODBC_REFRESH=30
 ```
 
 #### 3. Run the containers
@@ -95,10 +126,19 @@ docker exec -it onyks-bloodstone-database psql -U appuser -d appdb
 
 
 In the PostgreSQL shell, add a user with your preferred credentials:
-```bash
-INSERT INTO private.users (login, password, email, rank)
-VALUES ('admin', crypt('admin', gen_salt('bf')), 'admin@test.pl', 'editor');
+```sql
+INSERT INTO private.users (
+    name, surname, username, password, email, expiration_time, rank, created_at
+) VALUES (
+    'Name', 'Surname', 'admin', crypt('admin', gen_salt('bf')), 'admin@example.com',
+    '1970-01-01 00:00:00+00', 'admin', now()
+);
 ```
+
+- `name`, `surname` - optional, can be `NULL`
+- `username`, `email` - must be unique
+- `expiration_time` - the date after which the account can no longer log in; `1970-01-01` means the account never expires
+- `rank` - `admin` or `editor`
 
 When finished, exit PostgreSQL by typing:
 ```bash
@@ -267,3 +307,5 @@ Altium is trademark of Altium Limited. All other trademarks are property of thei
 docker compose up -d --build backend
 
 docker-compose down -v; docker-compose build; CONFIG_FILE=.env docker compose --env-file .env up database proxy svn -->
+
+<!-- # docker compose --env-file .env.v2 -p bloodstone-v2 up -d --build -->

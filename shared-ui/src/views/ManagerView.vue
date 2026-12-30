@@ -4,12 +4,12 @@
     import { i18n } from '../utils/localization.js';
     import UserDetailsDialog from '../components/dialogs/UserDetailsDialog.vue';
     import { reactive } from 'vue';
-    import LanguageButton from '../components/buttons/LanguageButton.vue';
-    import ThemeButton from '../components/buttons/ThemeButton.vue';
-    import AboutServiceButton from '../components/buttons/AboutServiceButton.vue';
+    // import LanguageButton from '../components/buttons/LanguageButton.vue';
+    // import ThemeButton from '../components/buttons/ThemeButton.vue';
+    // import AboutServiceButton from '../components/buttons/AboutServiceButton.vue';
     import AboutServiceDialog from '../components/dialogs/AboutServiceDialog.vue';
-    import LanguageSelectorDialog from '../components/dialogs/LanguageSelectorDialog.vue';
-    import ThemeSelectorDialog from '../components/dialogs/ThemeSelectorDialog.vue';
+    // import LanguageSelectorDialog from '../components/dialogs/LanguageSelectorDialog.vue';
+    // import ThemeSelectorDialog from '../components/dialogs/ThemeSelectorDialog.vue';
 
     const route = useRoute()
     const authStore = useAuthStore()

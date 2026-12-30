@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import { fileURLToPath, URL } from "node:url";
 import vueDevTools from 'vite-plugin-vue-devtools'
-import { sharedUi } from '@onyks/shared-ui/vite'
+import { sharedUi } from 'onyks-shared-ui/vite'
 
 
 const host = process.env.TAURI_DEV_HOST;

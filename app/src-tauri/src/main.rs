@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    onyks_chalcedon_lib::run()
+    onyks_bloodstone_lib::run()
 }

@@ -6,7 +6,7 @@
     import { usePanels } from '../components/composables/usePanels.js';
     import { useProfileStore } from '../stores/profile.js';
     import ProfilePanel from '../components/panels/ProfilePanel.vue';
-    import { useLoaderStore } from '@onyks/shared-ui/stores/loader.js';
+    import { useLoaderStore } from 'onyks-shared-ui/stores/loader.js';
 
     const loaderStore = useLoaderStore()
     const panels = reactive(usePanels(2))

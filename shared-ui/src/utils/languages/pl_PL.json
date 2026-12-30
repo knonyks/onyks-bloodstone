@@ -15,7 +15,12 @@
             "details": "Szczegóły",
             "labels": "Etykiety",
             "scan": "Skanuj",
-            "refresh": "Odśwież"
+            "refresh": "Odśwież",
+            "next": "Dalej",
+            "aboutProgramme": "O programie",
+            "license": "Licencja",
+            "open": "Otwórz",
+            "settings": "Ustawienia"
         },
         "states":
         {
@@ -36,7 +41,7 @@
             },
             "about":
             {
-                "title": "O systemie",
+                "title": "O aplikacji",
                 "text": [
                     "Scentralizowany system bazodanowy dla bibliotek elementów PCB w środowisku Altium Designer, zintegrowany z repozytorium SVN przechowującym pliki `SchLib` i `PcbLib`. System udostępnia interfejs webowy do zarządzania danymi elementów (symbolami, wzorami montażowymi, stanami magazynowymi) oraz zapewnia kontrolę dostępu dla użytkowników organizacji.",
                     "Pełni funkcję warstwy pośredniczącej między środowiskiem Altium Designer a bazą danych PostgreSQL, zarządzaną za pośrednictwem aplikacji webowej."
@@ -61,6 +66,9 @@
                 "submit": "Wyloguj się"
             }
         },
+        "settings": "Ustawienia",
+        "theme": "Motyw",
+        "language": "Język",
         "user": "Użytkownik",
         "logged_in_as": "Zalogowano jako:",
         "account_expires": "Konto ważne do:",

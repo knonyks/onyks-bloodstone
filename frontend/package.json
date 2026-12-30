@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@onyks/shared-ui": "*",
+    "onyks-shared-ui": "*",
     "onyks-web-ui": "github:knonyks/onyks-web-ui",
     "pinia": "^4.0.3",
     "vue": "^3.5.28",

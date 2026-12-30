@@ -1,7 +1,5 @@
-![ONYKS Chalcedon](/other/banner.png)
-
 Desktop (Tauri) client for ONYKS Bloodstone. It is part of the repository's npm workspace
-and uses views, components and stores from `@onyks/shared-ui` (`../shared-ui`).
+and uses views, components and stores from `onyks-shared-ui` (`../shared-ui`).
 
 ## Setup
 

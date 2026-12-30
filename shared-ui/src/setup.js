@@ -1,11 +1,12 @@
-import { i18n } from './utils/localization'
-import { set_router } from './router'
+import { i18n, setLanguage, getPreferredLocale } from './utils/localization'
+import { setRouter } from './router'
 
-export function setup_bloodstone(app, { router } = {})
+export function setupBloodstone(app, router)
 {
     if (router)
     {
-        set_router(router)
+        setRouter(router)
     }
     app.use(i18n)
+    setLanguage(getPreferredLocale())
 }

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "ONYKS Chalcedon",
+  "productName": "ONYKS Bloodstone",
   "version": "0.1.0",
-  "identifier": "com.onyks-chalcedon.app",
+  "identifier": "com.onyks-bloodstone.app",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,12 +13,11 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "ONYKS Chalcedon",
+        "title": "ONYKS Bloodstone",
         "width": 600,
         "height": 500,
         "minWidth": 600,
         "minHeight": 500,
-        "transparent": true,
         "resizable": true,
         "maximizable": true
       }

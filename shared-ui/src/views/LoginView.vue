@@ -2,8 +2,7 @@
     import { reactive } from 'vue';
     import Logos from '../components/other/Logos.vue';
     import AboutServiceDialog from '../components/dialogs/AboutServiceDialog.vue';
-    import ThemeSelectorDialog from '../components/dialogs/ThemeSelectorDialog.vue';
-    import LanguageSelectorDialog from '../components/dialogs/LanguageSelectorDialog.vue';
+    import AppSettingsDialog from '../components/dialogs/AppSettingsDialog.vue';
     import { useLoaderStore } from '../stores/loader';
     import { ref } from 'vue'
     import { useRouter, useRoute } from 'vue-router'
@@ -11,15 +10,12 @@
     import { OnyksToastContainer } from 'onyks-web-ui';
     import { i18n } from "../utils/localization.js"
     import ExpiredAccountDialog from '../components/dialogs/ExpiredAccountDialog.vue';
-    import LanguageButton from '../components/buttons/LanguageButton.vue';
-    import ThemeButton from '../components/buttons/ThemeButton.vue';
     import AboutServiceButton from '../components/buttons/AboutServiceButton.vue';
 
     const dialogs = reactive(
     {
         about: null,
-        language: null,
-        theme: null,
+        settings: null,
         expiredAccount: null
     })
 
@@ -79,14 +75,11 @@
         </onyks-container>
 
         <onyks-container class="settings-btns" gap="m" type="group" padding="l">
-            <language-button @click="dialogs.language?.show()"></language-button>
-            <theme-button @click="dialogs.theme?.show()"></theme-button>
             <about-service-button @click="dialogs.about?.show()"></about-service-button>
         </onyks-container>
 
         <about-service-dialog :ref="(el) => { if (el) dialogs.about = el }"></about-service-dialog>
-        <theme-selector-dialog :ref="(el) => { if (el) dialogs.theme = el }"></theme-selector-dialog>
-        <language-selector-dialog :ref="(el) => { if (el) dialogs.language = el }"></language-selector-dialog>
+        <app-settings-dialog :ref="(el) => { if (el) dialogs.settings = el }"></app-settings-dialog>
         <expired-account-dialog :ref="(el) => { if (el) dialogs.expiredAccount = el }"></expired-account-dialog>
     </onyks-container>
 </template>

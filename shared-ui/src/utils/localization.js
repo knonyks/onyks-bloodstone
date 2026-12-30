@@ -11,7 +11,7 @@ const BASE_LOCALES =
     en: 'en-GB'
 }
 
-function normalize_locale(locale)
+function normalizeLocale(locale)
 {
     if (!locale)
     {
@@ -27,9 +27,9 @@ function normalize_locale(locale)
     return BASE_LOCALES[baseLang] ?? null
 }
 
-export function set_language(locale)
+export function setLanguage(locale)
 {
-    locale = normalize_locale(locale) ?? DEFAULT_LOCALE
+    locale = normalizeLocale(locale) ?? DEFAULT_LOCALE
 
     i18n.global.locale.value = locale
 
@@ -42,17 +42,19 @@ export function set_language(locale)
     {
         localStorage.setItem('lang', locale)
     }
+    console.log('xxx')
 }
 
-export function get_preferred_locale()
+export function getPreferredLocale()
 {
     const saved_locale = typeof localStorage !== 'undefined'
         ? localStorage.getItem('lang')
         : null
 
-    if (SUPPORT_LOCALES.includes(saved_locale))
+    const normalized_saved = normalizeLocale(saved_locale)
+    if (normalized_saved)
     {
-        return saved_locale
+        return normalized_saved
     }
 
     const browser_locales = typeof navigator !== 'undefined'
@@ -61,7 +63,7 @@ export function get_preferred_locale()
 
     for (const browser_locale of browser_locales)
     {
-        const locale = normalize_locale(browser_locale)
+        const locale = normalizeLocale(browser_locale)
         if (locale)
         {
             return locale
@@ -121,7 +123,7 @@ const datetimeFormats =
 export const i18n = createI18n(
 {
     legacy: false,
-    locale: DEFAULT_LOCALE,
+    locale: getPreferredLocale(),
     fallbackLocale: DEFAULT_LOCALE,
     pluralRules: {
         'pl-PL': polishPluralizationRule

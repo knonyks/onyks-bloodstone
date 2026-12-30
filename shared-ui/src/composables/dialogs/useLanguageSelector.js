@@ -1,6 +1,6 @@
 import { useI18n } from 'vue-i18n'
 import { PL, GB } from 'country-flag-icons/string/3x2'
-import { set_language } from '../../utils/localization'
+import { setLanguage } from '../../utils/localization'
 
 export function useLanguageSelector()
 {
@@ -13,7 +13,7 @@ export function useLanguageSelector()
 
     const change = (e) =>
     {
-        set_language(e.detail.value)
+        setLanguage(e.detail.value)
     }
 
     return { languages, locale, change }

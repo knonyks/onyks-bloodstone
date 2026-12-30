@@ -1,78 +1,55 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import StartView from '../views/StartView.vue'
-import ProfileView from '../views/ProfileView.vue'
-import SettingsView from '../views/profile/SettingsView.vue'
-import CreateProfileView from '../views/CreateProfileView.vue'
-import EditProfileView from '../views/EditProfileView.vue'
-import { useLoaderStore } from '@onyks/shared-ui/stores/loader.js';
-
+import StartView from '@/views/StartView.vue'
+import InitView from '@/views/start/InitView.vue'
+import ProfilesListView from '@/views/start/ProfilesListView.vue'
+import { definitions } from '@/utils/definitions'
+import CreateProfileView from '@/views/profile/CreateProfileView.vue'
 
 const routes = [
   {
     path: '/start',
     name: 'start',
-    component: StartView
-  },
-  {
-    path: '/',
-    redirect: '/start'
-  },
-  {
-    path: '/create-profile',
-    component: CreateProfileView
-  },
-  {
-    path: '/edit-profile',
-    component: EditProfileView
+    component: StartView,
+    children:
+    [
+      {
+        path: 'init',
+        name: 'init',
+        component: InitView
+      },
+      {
+        path: 'profiles-list',
+        name: 'profiles-list',
+        component: ProfilesListView
+      },
+    ]
   },
   {
     path: '/profile',
     name: 'profile',
-    component: ProfileView,
-    children: 
+    children:
     [
       {
-        path: 'settings',
-        name: 'settings',
-        component: SettingsView
+        path: 'create',
+        name: 'profile-create',
+        component: CreateProfileView
+      },
+      {
+        path: 'edit',
+        name: 'profile-edit',
+        component: ''
       },
       {
         path: 'manager',
-        name: 'manager',
-        children:
-        [
-          { 
-            path: 'dashboard',
-            component: () => import('@onyks/shared-ui/views/DashboardView.vue')
-          },
-          { path: 'management', component: () => import('@onyks/shared-ui/views/ManagementView.vue'), name: 'management' },
-          { path: 'repository', component: () => import('@onyks/shared-ui/views/RepositoryView.vue') },
-          { path: 'settings', component: () => import('@onyks/shared-ui/views/SettingsView.vue') },
-          { path: 'admin', component: () => import('@onyks/shared-ui/views/AdminView.vue') },
-          {
-            path: 'elements/create',
-            name: 'element-create',
-            component: () => import('@onyks/shared-ui/views/ElementView.vue')
-          },
-          {
-            path: 'elements/details/:uuid',
-            name: 'element-details',
-            component: () => import('@onyks/shared-ui/views/ElementView.vue'),
-          },
-          {
-            path: 'elements/edit/:uuid',
-            name: 'element-edit',
-            component: () => import('@onyks/shared-ui/views/ElementView.vue'),
-          },
-          {
-            path: 'elements/duplicate/:uuid',
-            name: 'element-duplicate',
-            component: () => import('@onyks/shared-ui/views/ElementView.vue'),
-          },
-        ]
+        name: 'profile-manager',
+        component: ''
       }
     ]
-  }
+  },
+  {
+    path: '/',
+    redirect: '/start/init'
+  },
 ]
 
 const router = createRouter(
@@ -81,11 +58,16 @@ const router = createRouter(
   routes
 })
 
-router.beforeEach(() => 
+router.beforeEach((to) =>
 {
-  const loaderStore = useLoaderStore()
-  loaderStore.isLoading = true
-  return;
+  if (to.path === '/start/init') 
+  {
+    if (localStorage.getItem(definitions.INIT_SHOWN_KEY) === 'true') 
+    {
+      return { name: 'profiles-list', replace: true }
+    }
+  }
+  return true
 });
 
 export default router
